@@ -35,10 +35,10 @@ export default function ContactPage() {
                   E-post
                 </p>
                 <a
-                  href="mailto:info@htproducts.se"
+                  href="mailto:ted@htproducts.se"
                   className="mt-1 inline-block text-lg text-blue-400 transition hover:text-blue-300"
                 >
-                  info@htproducts.se
+                  ted@htproducts.se
                 </a>
               </div>
 
@@ -47,10 +47,10 @@ export default function ContactPage() {
                   Telefon
                 </p>
                 <a
-                  href="tel:+46311234567"
+                  href="tel:+46739875383"
                   className="mt-1 inline-block text-lg text-blue-400 transition hover:text-blue-300"
                 >
-                  +46 31 123 45 67
+                  +46 73 987 53 83
                 </a>
               </div>
 
@@ -60,9 +60,9 @@ export default function ContactPage() {
                 </p>
 
                 <address className="mt-1 text-lg not-italic leading-relaxed text-white">
-                  Exempelgatan 12
+                  Tagenevägen 21B
                   <br />
-                  411 00 Göteborg
+                  425 37 Hisings Kärra
                   <br />
                   Sverige
                 </address>

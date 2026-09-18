@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import { useQuoteCart } from "@/context/QuoteCartContext";
 
 export default function QuoteForm() {
@@ -10,6 +11,54 @@ export default function QuoteForm() {
     increaseQuantity,
     decreaseQuantity,
   } = useQuoteCart();
+
+  const [isSending, setIsSending] = useState(false);
+  const [status, setStatus] = useState<"success" | "error" | null>(null);
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (items.length === 0) {
+      return;
+    }
+
+    setIsSending(true);
+    setStatus(null);
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    const data = {
+      name: formData.get("name"),
+      company: formData.get("company"),
+      email: formData.get("email"),
+      phone: formData.get("phone"),
+      message: formData.get("message"),
+      items,
+    };
+
+    try {
+      const response = await fetch("/api/quote", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        throw new Error("Kunde inte skicka offertförfrågan");
+      }
+
+      setStatus("success");
+      form.reset();
+    } catch (error) {
+      console.error("Fel vid skickande av offert:", error);
+      setStatus("error");
+    } finally {
+      setIsSending(false);
+    }
+  }
 
   return (
     <div>
@@ -108,7 +157,7 @@ export default function QuoteForm() {
       </div>
 
       {/* Customer form */}
-      <form className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-6">
         <div>
           <label
             htmlFor="name"
@@ -201,11 +250,28 @@ export default function QuoteForm() {
 
         <button
           type="submit"
-          disabled={items.length === 0}
+          disabled={items.length === 0 || isSending}
           className="rounded-xl bg-blue-600 px-8 py-4 font-medium text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          Skicka offertförfrågan
+          {isSending ? "Skickar..." : "Skicka offertförfrågan"}
         </button>
+
+        {status === "success" && (
+          <div className="rounded-xl border border-green-500/20 bg-green-500/10 p-4">
+            <p className="text-sm text-green-400">
+              Tack! Din offertförfrågan har skickats.
+            </p>
+          </div>
+        )}
+
+        {status === "error" && (
+          <div className="rounded-xl border border-red-500/20 bg-red-500/10 p-4">
+            <p className="text-sm text-red-400">
+              Något gick fel när offertförfrågan skulle skickas.
+              Försök igen.
+            </p>
+          </div>
+        )}
       </form>
     </div>
   );
