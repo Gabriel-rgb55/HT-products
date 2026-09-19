@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import ProductImage from "@/components/products/ProductImage";
 
 export type CatalogProduct = {
   id: number;
@@ -140,7 +140,7 @@ export default function ProductCatalog({
                 className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0a0e1a] transition duration-300 hover:-translate-y-1 hover:border-blue-500/60"
               >
                 <div className="relative h-72 overflow-hidden bg-[#0d1220]">
-                  <Image
+                  <ProductImage
                     src={product.image}
                     alt={product.name}
                     fill

@@ -1,6 +1,12 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import ProductCatalog from "@/components/products/ProductCatalog";
 import { coolants } from "@/data/coolants";
+
+export const metadata: Metadata = {
+  title: "Kylarvätska",
+  description: "Kylarvätskor för effektiv värmeöverföring och skydd av moderna kylsystem. Utforska sortimentet hos HT Products.",
+};
 
 export default function CoolantsPage() {
   return <main className="min-h-screen bg-[#050816]">

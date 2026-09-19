@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import QuoteForm from "@/components/quote/QuoteForm";
+
+export const metadata: Metadata = {
+  title: "Begär offert",
+  description: "Samla produkterna du är intresserad av och skicka en offertförfrågan till HT Products.",
+};
 
 export default function QuotePage() {
   return (

@@ -1,5 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Produkter",
+  description: "Utforska HT Products sortiment av oljor, smörjfett, spolarvätska och kylarvätska för professionella behov.",
+};
 
 const categories = [
   {
@@ -9,7 +15,7 @@ const categories = [
     subtitle: "Motor-, transmissions- och smörjoljor",
     description:
       "Upptäck högkvalitativa oljor för personbilar, transportfordon, maskiner och krävande industriella applikationer.",
-    image: "/images/products/oljor.png",
+    image: "/images/products/oils.png",
     tag: "Smörjmedel",
   },
   {

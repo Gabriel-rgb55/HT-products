@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 type QuoteItem = {
   name: string;
   size: string;
@@ -11,6 +9,18 @@ type QuoteItem = {
 
 export async function POST(request: Request) {
   try {
+    const apiKey = process.env.RESEND_API_KEY;
+    const quoteEmail = process.env.QUOTE_EMAIL;
+
+    if (!apiKey || !quoteEmail) {
+      console.error("Quote email is not configured.");
+      return NextResponse.json(
+        { error: "Offertfunktionen är inte konfigurerad ännu." },
+        { status: 503 }
+      );
+    }
+
+    const resend = new Resend(apiKey);
     const body = await request.json();
 
     const {
@@ -45,7 +55,7 @@ export async function POST(request: Request) {
       from: "HT Products <onboarding@resend.dev>",
 
       // Vi byter denna till företagets riktiga adress senare.
-      to: [process.env.QUOTE_EMAIL!],
+      to: [quoteEmail],
 
       replyTo: email,
 
