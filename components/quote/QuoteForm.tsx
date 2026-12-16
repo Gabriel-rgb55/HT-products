@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useQuoteCart } from "@/context/QuoteCartContext";
+import ProductImage from "@/components/products/ProductImage";
 import { QUOTE_LIMITS } from "@/lib/quote-limits";
 
 export default function QuoteForm() {
@@ -83,6 +83,9 @@ export default function QuoteForm() {
             <p className="text-slate-400">
               Du har inte lagt till några produkter ännu.
             </p>
+            <Link href="/products" className="mt-5 inline-flex rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-blue-700">
+              Utforska produkter
+            </Link>
           </div>
         ) : (
           <div className="mt-6 space-y-4">
@@ -93,7 +96,7 @@ export default function QuoteForm() {
               >
                 {/* Product image */}
                 <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-[#0d1220]">
-                  <Image
+                  <ProductImage
                     src={item.image}
                     alt={item.name}
                     fill

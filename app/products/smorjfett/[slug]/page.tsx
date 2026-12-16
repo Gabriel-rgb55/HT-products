@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { greases } from "@/data/greases";
 import AddToQuoteButton from "@/components/products/AddToQuoteButton";
+import ProductImage from "@/components/products/ProductImage";
 
 type ProductPageProps = {
   params: Promise<{
@@ -62,7 +62,7 @@ export default async function GreaseProductPage({
         <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
           {/* Product image */}
           <div className="relative min-h-[500px] overflow-hidden rounded-3xl border border-white/10 bg-[#0a0e1a]">
-            <Image
+            <ProductImage
               src={product.image}
               alt={product.name}
               fill

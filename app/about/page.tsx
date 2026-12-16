@@ -1,3 +1,10 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Om oss",
+  description: "Lär känna HT Products och hur vi hjälper företag att hitta rätt produkter och leverantörer.",
+};
+
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-[#050816]">

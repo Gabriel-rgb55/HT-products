@@ -16,8 +16,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "HT Products",
-  description: "Produkter och skräddarsydda offerter för företag.",
+  title: {
+    default: "HT Products | Smörjmedel och fordonsvätskor för företag",
+    template: "%s | HT Products",
+  },
+  description: "Utforska smörjmedel och fordonsvätskor för professionella behov. Hitta rätt produkt och begär offert hos HT Products.",
+  applicationName: "HT Products",
 };
 
 export default function RootLayout({

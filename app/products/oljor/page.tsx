@@ -1,6 +1,12 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import ProductCatalog from "@/components/products/ProductCatalog";
 import { oils } from "@/data/oils";
+
+export const metadata: Metadata = {
+  title: "Oljor",
+  description: "Upptäck motoroljor och smörjoljor för fordon och professionell drift hos HT Products.",
+};
 
 export default function OilsPage() {
   return (

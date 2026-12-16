@@ -1,6 +1,12 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import ProductCatalog from "@/components/products/ProductCatalog";
 import { washerFluids } from "@/data/washerFluids";
+
+export const metadata: Metadata = {
+  title: "Spolarvätska",
+  description: "Spolarvätska för klar sikt under olika säsonger och temperaturer. Utforska sortimentet hos HT Products.",
+};
 
 export default function WasherFluidsPage() {
   return <main className="min-h-screen bg-[#050816]">

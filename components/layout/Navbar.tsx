@@ -99,7 +99,7 @@ export default function Navbar() {
 
         <div
           id="mobile-menu"
-          className={`${isOpen ? "grid" : "hidden"} gap-2 border-t border-white/10 py-4 md:hidden`}
+          className={`${isOpen ? "grid" : "hidden"} max-h-[calc(100svh-5rem)] gap-2 overflow-y-auto border-t border-white/10 py-4 md:hidden`}
         >
           {links.map((link) => {
             const active = isCurrentPath(pathname, link.href);

@@ -1,6 +1,12 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import ProductCatalog from "@/components/products/ProductCatalog";
 import { greases } from "@/data/greases";
+
+export const metadata: Metadata = {
+  title: "Smörjfett",
+  description: "Utforska smörjfett för lager, chassin, maskiner och industriella användningsområden hos HT Products.",
+};
 
 export default function GreasesPage() {
   return (

@@ -112,7 +112,7 @@ export async function POST(request: Request) {
 
     if (!apiKey || !recipient) {
       console.error("RESEND_API_KEY or QUOTE_EMAIL is not set.");
-      return errorResponse("Kunde inte skicka offertförfrågan.", 500);
+      return errorResponse("Offertfunktionen är inte konfigurerad ännu.", 503);
     }
 
     // Protects the inbox and the Resend quota against many IP addresses.

@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AddToQuoteButton from "@/components/products/AddToQuoteButton";
+import ProductImage from "@/components/products/ProductImage";
 import { coolants } from "@/data/coolants";
 
 type ProductPageProps = { params: Promise<{ slug: string }> };
@@ -28,7 +28,7 @@ export default async function CoolantProductPage({ params }: ProductPageProps) {
       <section className="mx-auto max-w-7xl px-6 py-16 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
           <div className="relative min-h-[500px] overflow-hidden rounded-3xl border border-white/10 bg-[#0a0e1a]">
-            <Image src={product.image} alt={product.name} fill priority className="object-contain p-10" sizes="(max-width: 1024px) 100vw, 50vw" />
+            <ProductImage src={product.image} alt={product.name} priority className="object-contain p-10" sizes="(max-width: 1024px) 100vw, 50vw" />
             <div className="absolute left-5 top-5 rounded-full border border-white/10 bg-black/40 px-4 py-2 text-sm font-medium text-white backdrop-blur-md">{product.standard}</div>
           </div>
 

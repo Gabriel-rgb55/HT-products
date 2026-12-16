@@ -1,4 +1,10 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Kontakt",
+  description: "Kontakta HT Products för frågor om produkter, sortiment och offertförfrågningar.",
+};
 
 export default function ContactPage() {
   return (
