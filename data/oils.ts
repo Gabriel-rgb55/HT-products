@@ -10,7 +10,7 @@ export const oils = [
       "Bränsleeffektiv lågfriktionsolja för moderna bensin- och dieselmotorer med höga krav på prestanda och slitageskydd.",
     longDescription:
       "En högpresterande motorolja utvecklad för moderna motorer där låg friktion, god bränsleekonomi och effektivt motorskydd är viktiga egenskaper.",
-    image: "/images/products/oils/concept-se-c-0w20.png",
+    image: "/images/products/oils.png",
     specifications: [
       "SAE 0W/20",
       "Syntetisk",
@@ -30,7 +30,7 @@ export const oils = [
       "Högpresterande motorolja för moderna bensin- och dieselmotorer.",
     longDescription:
       "En modern motorolja framtagen för fordon med höga krav på motorskydd, stabil smörjning och kompatibilitet med moderna avgassystem.",
-    image: "/images/products/oils/select-sp-x-5w30.png",
+    image: "/images/products/oils.png",
     specifications: [
       "SAE 5W/30",
       "Syntetisk",
@@ -50,7 +50,7 @@ export const oils = [
       "Motorolja utvecklad för moderna motorer med partikelfilter och avgasefterbehandling.",
     longDescription:
       "Utvecklad för att ge stabil smörjning och ett effektivt slitageskydd i moderna motorer, inklusive fordon med avancerad avgasefterbehandling.",
-    image: "/images/products/oils/profile-r-xl-5w30.png",
+    image: "/images/products/oils.png",
     specifications: [
       "SAE 5W/30",
       "Syntetisk",
@@ -70,7 +70,7 @@ export const oils = [
       "Lågfriktionsolja med goda kallstartsegenskaper och hög stabilitet.",
     longDescription:
       "En syntetisk motorolja med fokus på låg friktion, god pumpbarhet vid kallstart och stabil prestanda vid varierande temperaturer.",
-    image: "/images/products/oils/concept-fs-v-0w30.png",
+    image: "/images/products/oils.png",
     specifications: [
       "SAE 0W/30",
       "Syntetisk",

@@ -10,7 +10,7 @@ export const greases = [
       "Mycket vidhäftande och vattenbeständigt smörjfett med utmärkt korrosionsskydd och tätande egenskaper.",
     longDescription:
       "MOTOREX FETT 4200 är utvecklat för användningsområden där hög vidhäftning, vattenbeständighet och korrosionsskydd är viktiga egenskaper. Det lämpar sig bland annat för chassin på industrifordon och kan även användas i centralsmörjningssystem.",
-    image: "/images/products/greases/fett-4200.png",
+    image: "/images/products/smorjfett.png",
     specifications: [
       "NLGI 2",
       "KP2G-20",
@@ -33,7 +33,7 @@ export const greases = [
       "Långtidsfett med hög trycktålighet, god vattenbeständighet och mycket god skjuvstabilitet.",
     longDescription:
       "MOTOREX FETT 3800 TS är ett delsyntetiskt EP-långtidsfett baserat på litiumtvål. Den höga basoljeviskositeten ger ett effektivt skydd vid låga varvtal och hög mekanisk belastning.",
-    image: "/images/products/greases/fett-3800-ts.png",
+    image: "/images/products/smorjfett.png",
     specifications: [
       "NLGI 2",
       "DIN 51502",
@@ -57,7 +57,7 @@ export const greases = [
       "Högpresterande specialfett med PTFE för hårt belastade glid- och rullager.",
     longDescription:
       "MOTOREX FETT 5300 är ett specialfett på syntetisk bas med vita fasta smörjmedel. Produkten är utvecklad för att minska slitage vid låga hastigheter och ge ett effektivt skydd vid höga belastningar, fukt och varierande temperaturer.",
-    image: "/images/products/greases/fett-5300.png",
+    image: "/images/products/smorjfett.png",
     specifications: [
       "NLGI 2",
       "DIN 51502",
@@ -81,7 +81,7 @@ export const greases = [
       "Vitt högpresterande EP-smörjfett för maskiner, kranar, glidytor och centralsmörjningssystem.",
     longDescription:
       "MOTOREX PTFE GREASE 2002 FLUID är ett mineraloljebaserat, litiumtvålbaserat långtidsfett med PTFE. Det är särskilt lämpat för entreprenadmaskiner, teleskopkranar, glidytor och plastbaserade glidplattor.",
-    image: "/images/products/greases/ptfe-grease-2002-fluid.png",
+    image: "/images/products/smorjfett.png",
     specifications: [
       "PTFE",
       "KPF2K-30",

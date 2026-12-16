@@ -9,7 +9,7 @@ const categories = [
     subtitle: "Motor-, transmissions- och smörjoljor",
     description:
       "Upptäck högkvalitativa oljor för personbilar, transportfordon, maskiner och krävande industriella applikationer.",
-    image: "/images/products/oljor.png",
+    image: "/images/products/oils.png",
     tag: "Smörjmedel",
   },
   {
