@@ -33,6 +33,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: {
+    // The image optimizer may only be used for our own images.
+    localPatterns: [{ pathname: "/images/**", search: "" }],
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

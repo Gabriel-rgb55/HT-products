@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { getClientIp } from "@/lib/client-ip";
+import { defangLinks } from "@/lib/defang-links";
 import { parseQuoteRequest } from "@/lib/quote-validation";
 import { isRateLimited } from "@/lib/rate-limit";
 
@@ -18,6 +20,11 @@ function escapeHtml(value: string) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+// For free text from the visitor.
+function safeText(value: string) {
+  return escapeHtml(defangLinks(value));
 }
 
 // Browsers always send Origin on a POST, so this blocks other websites from
@@ -71,12 +78,7 @@ export async function POST(request: Request) {
       return errorResponse("Fel innehållstyp.", 415);
     }
 
-    // Only trustworthy behind a proxy that sets this header itself. The
-    // global limit below still applies if a client fakes it.
-    const ip =
-      request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
-
-    if (isRateLimited(`ip:${ip}`, 5, TEN_MINUTES)) {
+    if (isRateLimited(`ip:${getClientIp(request)}`, 5, TEN_MINUTES)) {
       return errorResponse("För många förfrågningar. Försök igen senare.", 429);
     }
 
@@ -138,7 +140,7 @@ export async function POST(request: Request) {
 
       replyTo: quote.email,
 
-      subject: `Ny offertförfrågan - ${quote.company}`,
+      subject: `Ny offertförfrågan - ${defangLinks(quote.company)}`,
 
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px;">
@@ -147,10 +149,10 @@ export async function POST(request: Request) {
           <h2>Kunduppgifter</h2>
 
           <p>
-            <strong>Namn:</strong> ${escapeHtml(quote.name)}<br />
-            <strong>Företag:</strong> ${escapeHtml(quote.company)}<br />
+            <strong>Namn:</strong> ${safeText(quote.name)}<br />
+            <strong>Företag:</strong> ${safeText(quote.company)}<br />
             <strong>E-post:</strong> ${escapeHtml(quote.email)}<br />
-            <strong>Telefon:</strong> ${escapeHtml(quote.phone || "Ej angivet")}
+            <strong>Telefon:</strong> ${safeText(quote.phone || "Ej angivet")}
           </p>
 
           <hr />
@@ -163,7 +165,7 @@ export async function POST(request: Request) {
 
           <h2>Meddelande</h2>
 
-          <p style="white-space: pre-wrap;">${escapeHtml(
+          <p style="white-space: pre-wrap;">${safeText(
             quote.message || "Inget meddelande angivet."
           )}</p>
         </div>

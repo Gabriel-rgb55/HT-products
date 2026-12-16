@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { useQuoteCart } from "@/context/QuoteCartContext";
 import { QUOTE_LIMITS } from "@/lib/quote-limits";
@@ -271,6 +272,14 @@ export default function QuoteForm() {
             className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition placeholder:text-slate-600 focus:border-blue-500"
           />
         </div>
+
+        <p className="text-sm text-slate-400">
+          Vi använder dina uppgifter för att besvara förfrågan. Läs vår{" "}
+          <Link href="/integritetspolicy" className="text-blue-400 underline">
+            integritetspolicy
+          </Link>
+          .
+        </p>
 
         <button
           type="submit"

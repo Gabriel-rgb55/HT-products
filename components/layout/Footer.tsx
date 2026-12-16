@@ -31,6 +31,7 @@ export default function Footer() {
             <li><Link href="/about" className="transition hover:text-blue-600">Om oss</Link></li>
             <li><Link href="/contact" className="transition hover:text-blue-600">Kontakt</Link></li>
             <li><Link href="/quote" className="transition hover:text-blue-600">Begär offert</Link></li>
+            <li><Link href="/integritetspolicy" className="transition hover:text-blue-600">Integritetspolicy</Link></li>
           </ul>
         </div>
       </div>
