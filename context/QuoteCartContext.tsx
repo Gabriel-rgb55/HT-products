@@ -7,6 +7,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import { QUOTE_LIMITS } from "@/lib/quote-limits";
 
 export type QuoteItem = {
   slug: string;
@@ -30,6 +31,31 @@ const QuoteCartContext = createContext<QuoteCartContextType | undefined>(
   undefined
 );
 
+// localStorage can be edited or corrupted, so keep only well-formed items.
+function readSavedCart(): QuoteItem[] {
+  try {
+    const saved: unknown = JSON.parse(
+      localStorage.getItem("quoteCart") ?? "[]"
+    );
+
+    if (!Array.isArray(saved)) return [];
+
+    return saved.filter(
+      (item): item is QuoteItem =>
+        typeof item?.slug === "string" &&
+        typeof item.name === "string" &&
+        typeof item.size === "string" &&
+        typeof item.image === "string" &&
+        item.image.startsWith("/images/") &&
+        Number.isInteger(item.quantity) &&
+        item.quantity > 0 &&
+        item.quantity <= QUOTE_LIMITS.quantity
+    );
+  } catch {
+    return [];
+  }
+}
+
 export function QuoteCartProvider({
   children,
 }: {
@@ -39,12 +65,7 @@ export function QuoteCartProvider({
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    const savedCart = localStorage.getItem("quoteCart");
-
-    if (savedCart) {
-      setItems(JSON.parse(savedCart));
-    }
-
+    setItems(readSavedCart());
     setLoaded(true);
   }, []);
 
@@ -68,7 +89,10 @@ export function QuoteCartProvider({
           currentItem.size === item.size
             ? {
                 ...currentItem,
-                quantity: currentItem.quantity + 1,
+                quantity: Math.min(
+                  currentItem.quantity + 1,
+                  QUOTE_LIMITS.quantity
+                ),
               }
             : currentItem
         );
@@ -97,7 +121,10 @@ export function QuoteCartProvider({
     setItems((currentItems) =>
       currentItems.map((item) =>
         item.slug === slug && item.size === size
-          ? { ...item, quantity: item.quantity + 1 }
+          ? {
+              ...item,
+              quantity: Math.min(item.quantity + 1, QUOTE_LIMITS.quantity),
+            }
           : item
       )
     );

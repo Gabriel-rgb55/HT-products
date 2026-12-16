@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useQuoteCart } from "@/context/QuoteCartContext";
+import { QUOTE_LIMITS } from "@/lib/quote-limits";
 
 export default function QuoteForm() {
   const {
@@ -13,7 +14,9 @@ export default function QuoteForm() {
   } = useQuoteCart();
 
   const [isSending, setIsSending] = useState(false);
-  const [status, setStatus] = useState<"success" | "error" | null>(null);
+  const [status, setStatus] = useState<
+    "success" | "error" | "limited" | null
+  >(null);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -34,6 +37,7 @@ export default function QuoteForm() {
       email: formData.get("email"),
       phone: formData.get("phone"),
       message: formData.get("message"),
+      hpField: formData.get("hpField"),
       items,
     };
 
@@ -45,6 +49,11 @@ export default function QuoteForm() {
         },
         body: JSON.stringify(data),
       });
+
+      if (response.status === 429) {
+        setStatus("limited");
+        return;
+      }
 
       if (!response.ok) {
         throw new Error("Kunde inte skicka offertförfrågan");
@@ -158,6 +167,16 @@ export default function QuoteForm() {
 
       {/* Customer form */}
       <form onSubmit={handleSubmit} className="space-y-6">
+        {/* Honeypot against bots. Hidden from real visitors. */}
+        <input
+          type="text"
+          name="hpField"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
+
         <div>
           <label
             htmlFor="name"
@@ -169,6 +188,7 @@ export default function QuoteForm() {
           <input
             id="name"
             name="name"
+            maxLength={QUOTE_LIMITS.name}
             type="text"
             required
             placeholder="För- och efternamn"
@@ -187,6 +207,7 @@ export default function QuoteForm() {
           <input
             id="company"
             name="company"
+            maxLength={QUOTE_LIMITS.company}
             type="text"
             required
             placeholder="Företagsnamn"
@@ -206,6 +227,7 @@ export default function QuoteForm() {
             <input
               id="email"
               name="email"
+              maxLength={QUOTE_LIMITS.email}
               type="email"
               required
               placeholder="namn@foretag.se"
@@ -224,6 +246,7 @@ export default function QuoteForm() {
             <input
               id="phone"
               name="phone"
+              maxLength={QUOTE_LIMITS.phone}
               type="tel"
               placeholder="+46..."
               className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition placeholder:text-slate-600 focus:border-blue-500"
@@ -242,6 +265,7 @@ export default function QuoteForm() {
           <textarea
             id="message"
             name="message"
+            maxLength={QUOTE_LIMITS.message}
             rows={5}
             placeholder="Övriga önskemål, leveransinformation eller frågor..."
             className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition placeholder:text-slate-600 focus:border-blue-500"
@@ -260,6 +284,14 @@ export default function QuoteForm() {
           <div className="rounded-xl border border-green-500/20 bg-green-500/10 p-4">
             <p className="text-sm text-green-400">
               Tack! Din offertförfrågan har skickats.
+            </p>
+          </div>
+        )}
+
+        {status === "limited" && (
+          <div className="rounded-xl border border-red-500/20 bg-red-500/10 p-4">
+            <p className="text-sm text-red-400">
+              För många förfrågningar. Vänta en stund och försök igen.
             </p>
           </div>
         )}

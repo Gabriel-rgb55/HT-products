@@ -1,55 +1,144 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { parseQuoteRequest } from "@/lib/quote-validation";
+import { isRateLimited } from "@/lib/rate-limit";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const MAX_BODY_BYTES = 64 * 1024;
+const TEN_MINUTES = 10 * 60 * 1000;
+const ONE_HOUR = 60 * 60 * 1000;
 
-type QuoteItem = {
-  name: string;
-  size: string;
-  quantity: number;
-};
+function errorResponse(error: string, status: number) {
+  return NextResponse.json({ error }, { status });
+}
+
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+// Browsers always send Origin on a POST, so this blocks other websites from
+// submitting the form through their visitors' browsers.
+function isSameOrigin(request: Request) {
+  const origin = request.headers.get("origin");
+  const host =
+    request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+
+  try {
+    return !!origin && new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
+
+// Stops reading as soon as the body is too large.
+async function readBody(request: Request) {
+  if (!request.body) return "";
+
+  const decoder = new TextDecoder();
+  let size = 0;
+  let result = "";
+
+  const reader = request.body.getReader();
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+
+    size += value.byteLength;
+
+    if (size > MAX_BODY_BYTES) {
+      await reader.cancel();
+      return null;
+    }
+
+    result += decoder.decode(value, { stream: true });
+  }
+
+  return result + decoder.decode();
+}
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-
-    const {
-      name,
-      company,
-      email,
-      phone,
-      message,
-      items,
-    } = body;
-
-    if (!name || !company || !email || !items || items.length === 0) {
-      return NextResponse.json(
-        { error: "Obligatoriska uppgifter saknas." },
-        { status: 400 }
-      );
+    if (!isSameOrigin(request)) {
+      return errorResponse("Otillåten förfrågan.", 403);
     }
 
-    const productList = items
+    if (!request.headers.get("content-type")?.startsWith("application/json")) {
+      return errorResponse("Fel innehållstyp.", 415);
+    }
+
+    // Only trustworthy behind a proxy that sets this header itself. The
+    // global limit below still applies if a client fakes it.
+    const ip =
+      request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+
+    if (isRateLimited(`ip:${ip}`, 5, TEN_MINUTES)) {
+      return errorResponse("För många förfrågningar. Försök igen senare.", 429);
+    }
+
+    const rawBody = await readBody(request);
+
+    if (rawBody === null) {
+      return errorResponse("Förfrågan är för stor.", 413);
+    }
+
+    let body: unknown;
+
+    try {
+      body = JSON.parse(rawBody);
+    } catch {
+      return errorResponse("Ogiltig förfrågan.", 400);
+    }
+
+    // Honeypot: people never see this field, so a value means it is a bot.
+    if ((body as { hpField?: unknown } | null)?.hpField) {
+      return NextResponse.json({ success: true });
+    }
+
+    const quote = parseQuoteRequest(body);
+
+    if (!quote) {
+      return errorResponse("Uppgifterna saknas eller är ogiltiga.", 400);
+    }
+
+    const apiKey = process.env.RESEND_API_KEY;
+    const recipient = process.env.QUOTE_EMAIL;
+
+    if (!apiKey || !recipient) {
+      console.error("RESEND_API_KEY or QUOTE_EMAIL is not set.");
+      return errorResponse("Kunde inte skicka offertförfrågan.", 500);
+    }
+
+    // Protects the inbox and the Resend quota against many IP addresses.
+    if (isRateLimited("global", 50, ONE_HOUR)) {
+      return errorResponse("För många förfrågningar. Försök igen senare.", 429);
+    }
+
+    const productList = quote.items
       .map(
-        (item: QuoteItem) => `
+        (item) => `
           <div style="margin-bottom: 16px;">
-            <strong>${item.name}</strong><br />
-            Storlek: ${item.size}<br />
+            <strong>${escapeHtml(item.name)}</strong><br />
+            Storlek: ${escapeHtml(item.size)}<br />
             Antal: ${item.quantity}
           </div>
         `
       )
       .join("");
 
-    const { data, error } = await resend.emails.send({
+    const { error } = await new Resend(apiKey).emails.send({
       from: "HT Products <onboarding@resend.dev>",
 
       // Vi byter denna till företagets riktiga adress senare.
-      to: [process.env.QUOTE_EMAIL!],
+      to: [recipient],
 
-      replyTo: email,
+      replyTo: quote.email,
 
-      subject: `Ny offertförfrågan - ${company}`,
+      subject: `Ny offertförfrågan - ${quote.company}`,
 
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px;">
@@ -58,10 +147,10 @@ export async function POST(request: Request) {
           <h2>Kunduppgifter</h2>
 
           <p>
-            <strong>Namn:</strong> ${name}<br />
-            <strong>Företag:</strong> ${company}<br />
-            <strong>E-post:</strong> ${email}<br />
-            <strong>Telefon:</strong> ${phone || "Ej angivet"}
+            <strong>Namn:</strong> ${escapeHtml(quote.name)}<br />
+            <strong>Företag:</strong> ${escapeHtml(quote.company)}<br />
+            <strong>E-post:</strong> ${escapeHtml(quote.email)}<br />
+            <strong>Telefon:</strong> ${escapeHtml(quote.phone || "Ej angivet")}
           </p>
 
           <hr />
@@ -74,30 +163,21 @@ export async function POST(request: Request) {
 
           <h2>Meddelande</h2>
 
-          <p>${message || "Inget meddelande angivet."}</p>
+          <p style="white-space: pre-wrap;">${escapeHtml(
+            quote.message || "Inget meddelande angivet."
+          )}</p>
         </div>
       `,
     });
 
     if (error) {
       console.error("Resend error:", error);
-
-      return NextResponse.json(
-        { error: "Kunde inte skicka offertförfrågan." },
-        { status: 500 }
-      );
+      return errorResponse("Kunde inte skicka offertförfrågan.", 500);
     }
 
-    return NextResponse.json({
-      success: true,
-      data,
-    });
+    return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Quote API error:", error);
-
-    return NextResponse.json(
-      { error: "Något gick fel." },
-      { status: 500 }
-    );
+    return errorResponse("Något gick fel.", 500);
   }
 }
