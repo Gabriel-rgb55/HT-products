@@ -17,10 +17,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "HT Products | Smörjmedel och fordonsvätskor för företag",
+    default: "HT Products | Smörjmedel och fordonsvätskor för företag (B2B)",
     template: "%s | HT Products",
   },
-  description: "Utforska smörjmedel och fordonsvätskor för professionella behov. Hitta rätt produkt och begär offert hos HT Products.",
+  description: "Smörjmedel och fordonsvätskor – endast för företag (B2B). Vi säljer inte till privatpersoner. Begär offert hos HT Products.",
   applicationName: "HT Products",
 };
 

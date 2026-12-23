@@ -9,6 +9,13 @@ const categories = [
   { name: "Kylarvätska", href: "/products/kylarvatska", text: "Pålitligt skydd för moderna kylsystem.", image: "/images/products/kylarvatska.png" },
 ];
 
+const benefits = [
+  { title: "Utvalda tillverkare", text: "Vi samarbetar med noggrant utvalda tillverkare och leverantörer, så du får produkter du kan lita på.", icon: "M12 3l8 4v5c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V7l8-4Zm-3 9l2 2 4-4" },
+  { title: "Hjälp med produktval", text: "Berätta om fordon, maskin eller specifikation så hjälper vi dig hitta rätt produkt.", icon: "M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3ZM9.5 20h5" },
+  { title: "Ett ställe för inköp", text: "Oljor, fett och vätskor samlade – ett sortiment och en kontakt i stället för många leverantörer.", icon: "M4 7l8-4 8 4-8 4-8-4Zm0 5l8 4 8-4M4 17l8 4 8-4" },
+  { title: "Offert på dina villkor", text: "Välj produkter och förpackningsstorlekar och få pris, tillgänglighet och leverans tillbaka.", icon: "M7 3h8l4 4v14H7V3Zm8 0v4h4M10 12h6M10 16h6" },
+];
+
 const steps = [
   { number: "01", title: "Hitta produkten", text: "Utforska sortimentet eller kontakta oss om du behöver vägledning." },
   { number: "02", title: "Bygg din offertlista", text: "Välj produkt, förpackningsstorlek och önskat antal." },
@@ -20,12 +27,26 @@ export default function Home() {
     <main className="overflow-hidden">
       <Hero />
 
+      <section className="mx-auto max-w-7xl px-6 pt-16 lg:pt-20">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {benefits.map((item) => (
+            <div key={item.title} className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-sm">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#060a14] text-teal-300">
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={item.icon} /></svg>
+              </span>
+              <h2 className="mt-5 text-lg font-bold text-white">{item.title}</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-400">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-6 py-20 lg:py-28">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <p className="eyebrow">Vårt sortiment</p>
             <h2 className="mt-3 text-4xl font-bold tracking-tight text-white md:text-5xl">
-              Produkter för professionell drift
+              Sortimentet – allt för smörjning och vätskor
             </h2>
           </div>
           <Link href="/products" className="text-sm font-semibold text-blue-400 transition hover:text-blue-700">
@@ -54,7 +75,7 @@ export default function Home() {
           <div className="max-w-2xl">
             <p className="eyebrow">Enklare inköp</p>
             <h2 className="mt-3 text-4xl font-bold tracking-tight text-white md:text-5xl">Från behov till offert i tre steg</h2>
-            <p className="mt-5 text-lg leading-8 text-slate-400">Ett tydligt flöde som hjälper företag att hitta rätt produkt utan onödiga omvägar.</p>
+            <p className="mt-5 text-lg leading-8 text-slate-400">Ett tydligt flöde från behov till färdig offert, utan onödiga omvägar.</p>
           </div>
           <ol className="mt-12 grid gap-6 md:grid-cols-3">
             {steps.map((step) => (

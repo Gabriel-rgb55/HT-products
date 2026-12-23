@@ -129,7 +129,7 @@ export default async function OilProductPage({
             </div>
 
             {/* Quote buttons */}
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-end">
               <AddToQuoteButton
                 slug={product.slug}
                 name={product.name}
@@ -139,7 +139,7 @@ export default async function OilProductPage({
 
               <Link
                 href="/quote"
-                className="rounded-xl border border-white/10 px-7 py-4 text-center font-medium text-white transition hover:border-blue-500"
+                className="rounded-xl border border-slate-300 bg-white px-7 py-4 text-center font-semibold text-white transition hover:border-blue-500"
               >
                 Visa offert
               </Link>

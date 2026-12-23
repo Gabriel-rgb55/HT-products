@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import B2bNotice from "@/components/ui/B2bNotice";
 import QuoteForm from "@/components/quote/QuoteForm";
 
 export const metadata: Metadata = {
@@ -22,6 +23,8 @@ export default function QuotePage() {
           Lägg till de produkter du är intresserad av och skicka sedan din
           offertförfrågan till oss.
         </p>
+
+        <B2bNotice className="mt-6 max-w-2xl" />
 
         <div className="mt-12">
           <QuoteForm />

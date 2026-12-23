@@ -276,6 +276,11 @@ export default function QuoteForm() {
           />
         </div>
 
+        <label className="flex items-start gap-3 text-sm leading-6 text-slate-300">
+          <input type="checkbox" name="b2bConfirm" required className="mt-1 h-4 w-4 shrink-0 accent-blue-600" />
+          <span>Jag bekräftar att förfrågan görs för ett företag eller en organisation. HT Products säljer inte till privatpersoner.</span>
+        </label>
+
         <p className="text-sm text-slate-400">
           Vi använder dina uppgifter för att besvara förfrågan. Läs vår{" "}
           <Link href="/integritetspolicy" className="text-blue-400 underline">

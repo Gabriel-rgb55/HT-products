@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import Logo from "@/components/layout/Logo";
 import { useQuoteCart } from "@/context/QuoteCartContext";
 
 const links = [
@@ -30,9 +31,9 @@ export default function Navbar() {
           <Link
             href="/"
             onClick={() => setIsOpen(false)}
-            className="text-2xl font-bold tracking-tight text-white"
+            aria-label="HT Products – startsida"
           >
-            HT <span className="text-blue-500">Products</span>
+            <Logo />
           </Link>
 
           <div className="hidden items-center gap-2 md:flex">

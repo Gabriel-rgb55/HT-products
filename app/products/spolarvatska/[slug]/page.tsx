@@ -47,9 +47,9 @@ export default async function WasherFluidProductPage({ params }: ProductPageProp
               <div className="rounded-2xl border border-white/10 bg-white/5 p-5"><p className="text-sm text-slate-500">Frostskydd</p><p className="mt-1 font-semibold text-white">{product.temperature}</p></div>
               <div className="rounded-2xl border border-white/10 bg-white/5 p-5"><p className="text-sm text-slate-500">Produkttyp</p><p className="mt-1 font-semibold text-white">{product.type}</p></div>
             </div>
-            <div className="mt-10 flex flex-col gap-4">
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-end">
               <AddToQuoteButton slug={`spolarvatska-${product.slug}`} name={product.name} image={product.image} sizes={product.sizes} />
-              <Link href="/quote" className="rounded-xl border border-white/10 px-7 py-4 text-center font-medium text-white transition hover:border-blue-500">Visa offert</Link>
+              <Link href="/quote" className="rounded-xl border border-slate-300 bg-white px-7 py-4 text-center font-semibold text-white transition hover:border-blue-500">Visa offert</Link>
             </div>
           </div>
         </div>

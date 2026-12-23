@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Logo from "@/components/layout/Logo";
 
 const productLinks = [
   ["Oljor", "/products/oljor"],
@@ -12,11 +13,11 @@ export default function Footer() {
     <footer className="border-t border-white/10 bg-white/50">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-2">
-          <Link href="/" className="inline-flex text-2xl font-bold tracking-tight text-white">
-            HT <span className="ml-1 text-blue-500">Products</span>
+          <Link href="/" aria-label="HT Products – startsida" className="inline-flex">
+            <Logo />
           </Link>
           <p className="mt-4 max-w-md leading-7 text-slate-400">
-            Produkter, produktvägledning och skräddarsydda offerter för professionella behov.
+            Produkter, produktvägledning och skräddarsydda offerter för företag. Vi säljer endast B2B – inte till privatpersoner.
           </p>
         </div>
         <div>
@@ -38,7 +39,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-5 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} HT Products AB</p>
-          <p>Professionella produkter för företag</p>
+          <p>Endast B2B – ingen försäljning till privatpersoner</p>
         </div>
       </div>
     </footer>
