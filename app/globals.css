@@ -1,8 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --background: #050816;
-  --foreground: #f8fafc;
+  /* Neutraler */
+  --background: #f6f8fb;
+  --surface: #ffffff;
+  --surface-muted: #eef2f7;
+  --foreground: #0b1220;   /* rubriker och brödtext, samma blåsvarta som de mörka sektionerna */
+  --muted: #475569;        /* sekundärtext (7:1 mot vitt) */
+  --subtle: #586579;       /* tertiär text (5,5:1 mot vitt) */
+  --border: #dbe2ea;
+  --border-strong: #b8c3d1;
+
+  /* Mörka sektioner */
+  --navy: #060a14;
+
+  /* En enda accentfärg: turkos, hämtad från produktbilderna */
+  --accent: #0f766e;        /* knappar och länkar på ljus bakgrund (5,5:1 med vit text) */
+  --accent-strong: #115e59; /* hover */
+  --accent-soft: rgba(15, 118, 110, 0.08);
+  --accent-line: rgba(15, 118, 110, 0.28);
+  --accent-on-dark: #5eead4;
+
+  --brand: var(--accent);
 }
 
 @theme inline {
@@ -21,14 +40,150 @@ html {
   scroll-behavior: smooth;
 }
 
+::selection {
+  background: rgba(15, 118, 110, 0.22);
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(15, 118, 110, 0.5);
+  outline-offset: 3px;
+}
+
 body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(circle at top left, rgba(59,130,246,.18), transparent 40%),
-    radial-gradient(circle at bottom right, rgba(6,182,212,.08), transparent 35%),
-    linear-gradient(to bottom, #050816, #030712, #000000);
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.07), transparent 38%),
+    radial-gradient(circle at bottom right, rgba(15, 118, 110, 0.04), transparent 32%),
+    linear-gradient(to bottom, #ffffff, var(--background));
+  background-attachment: fixed;
 
   color: var(--foreground);
   font-family: var(--font-geist-sans);
+}
+
+/*
+ * Ljust tema
+ * Sajtens komponenter är skrivna med mörka utility-klasser. De här reglerna
+ * översätter dem till paletten i :root. Ändra variablerna där för att byta tema.
+ */
+[class~="bg-[#050816]"] { background-color: transparent; }
+[class~="bg-[#050816]/80"] { background-color: rgba(255, 255, 255, 0.92); }
+
+[class~="bg-[#0a0e1a]"],
+[class~="bg-[#0d1220]"],
+[class~="bg-[#0b1020]"] {
+  background-color: var(--surface);
+  box-shadow: 0 1px 2px rgba(11, 18, 32, 0.04), 0 10px 30px rgba(11, 18, 32, 0.06);
+}
+[class~="bg-[#0d1220]"] { background-color: var(--surface-muted); }
+
+[class~="bg-white/5"],
+[class~="bg-white/[0.02]"],
+[class~="bg-white/[0.03]"] { background-color: rgba(255, 255, 255, 0.8); }
+[class~="bg-white/50"] { background-color: #ffffff; }
+
+[class~="border-white/10"],
+[class~="border-white/15"] { border-color: var(--border); }
+
+/* Fält ska synas tydligt mot bakgrunden */
+input[class], textarea[class], select[class] { border-color: var(--border-strong); }
+
+[class~="text-white"] { color: var(--foreground); }
+[class~="text-slate-300"],
+[class~="text-slate-400"] { color: var(--muted); }
+[class~="text-slate-500"],
+[class~="text-slate-600"] { color: var(--subtle); }
+
+/* Accent: allt som tidigare var blått är nu turkos */
+[class~="text-blue-300"],
+[class~="text-blue-400"],
+[class~="text-blue-500"],
+[class~="text-blue-600"],
+[class~="text-blue-700"],
+[class~="hover:text-blue-300"]:hover,
+[class~="hover:text-blue-600"]:hover,
+[class~="hover:text-blue-700"]:hover,
+.group:hover [class~="group-hover:text-blue-400"] { color: var(--accent); }
+
+[class~="bg-blue-600"],
+[class~="bg-blue-700"] { background-color: var(--accent); }
+[class~="hover:bg-blue-700"]:hover { background-color: var(--accent-strong); color: #ffffff; }
+.group:hover [class~="group-hover:bg-blue-600"] { background-color: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+[class~="bg-blue-500/5"],
+[class~="bg-blue-500/10"],
+[class~="bg-blue-600/10"] { background-color: var(--accent-soft); }
+
+[class~="border-blue-500"],
+[class~="border-blue-600"],
+[class~="hover:border-blue-500"]:hover,
+[class~="focus:border-blue-500"]:focus,
+.group:hover [class~="group-hover:border-blue-500"] { border-color: var(--accent); }
+[class~="border-blue-500/20"],
+[class~="hover:border-blue-500/60"]:hover { border-color: var(--accent-line); }
+[class~="focus:ring-blue-500/20"]:focus { --tw-ring-color: var(--accent-line); }
+[class~="accent-blue-600"] { accent-color: var(--accent); }
+[class~="hover:shadow-blue-950/10"]:hover { --tw-shadow-color: rgba(15, 118, 110, 0.14); }
+
+/* Status: tillräcklig kontrast på ljus bakgrund */
+[class~="text-green-400"] { color: #15803d; }
+[class~="text-red-400"] { color: #b91c1c; }
+[class~="hover:text-red-300"]:hover { color: #991b1b; }
+[class~="bg-green-500/10"] { background-color: rgba(21, 128, 61, 0.08); }
+[class~="bg-red-500/10"] { background-color: rgba(185, 28, 28, 0.07); }
+[class~="border-green-500/20"] { border-color: rgba(21, 128, 61, 0.3); }
+[class~="border-red-500/20"] { border-color: rgba(185, 28, 28, 0.3); }
+
+/* Vit text ska ligga kvar på färgade knappar och mörka bildetiketter. */
+[class~="bg-blue-600"][class~="text-white"],
+[class~="bg-blue-700"][class~="text-white"],
+[class~="bg-black/40"][class~="text-white"] { color: #ffffff; }
+[class~="bg-black/40"] { background-color: rgba(6, 10, 20, 0.78); }
+
+[class~="hover:text-white"]:hover { color: var(--foreground); }
+
+[class~="shadow"],
+[class~="shadow-sm"],
+[class~="shadow-lg"] { --tw-shadow-color: rgba(11, 18, 32, 0.08); }
+
+/* Mörka sektioner (hero, Om oss-panelen): återställer färger som temat annars skriver över. */
+.on-dark { color: #e2e8f0; }
+.on-dark [class~="text-white"] { color: #ffffff; }
+.on-dark [class~="text-slate-300"] { color: #d5dde8; }
+.on-dark [class~="text-slate-400"] { color: #a9b4c4; }
+.on-dark [class~="text-teal-300"],
+.on-dark [class~="text-blue-400"],
+.on-dark [class~="text-blue-500"] { color: var(--accent-on-dark); }
+.on-dark [class~="text-[#060a14]"] { color: var(--navy); }
+.on-dark [class~="border-white/15"],
+.on-dark [class~="border-white/10"] { border-color: rgba(255, 255, 255, 0.16); }
+.on-dark [class~="bg-white/5"],
+.on-dark [class~="bg-white/[0.04]"] { background-color: rgba(255, 255, 255, 0.07); box-shadow: none; }
+.on-dark [class~="bg-white"] { background-color: #ffffff; }
+.on-dark [class~="hover:bg-white/10"]:hover { background-color: rgba(255, 255, 255, 0.13); }
+.on-dark [class~="hover:text-white"]:hover { color: #ffffff; }
+.on-dark [class~="hover:bg-teal-200"]:hover { background-color: #99f6e4; }
+.on-dark .eyebrow { color: var(--accent-on-dark); }
+
+.eyebrow {
+  color: var(--brand);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

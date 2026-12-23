@@ -1,18 +1,14 @@
-
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Kontakt",
+  description: "Kontakta HT Products för frågor om produkter, sortiment och offertförfrågningar.",
+};
 
 export default function ContactPage() {
   return (
     <main className="min-h-screen bg-[#050816]">
-      <header className="border-b border-white/10">
-        <div className="mx-auto flex max-w-7xl items-center px-6 py-5">
-          <Link href="/" className="text-2xl font-bold text-white">
-            HT
-            <span className="text-blue-500"> Products</span>
-          </Link>
-        </div>
-      </header>
-
       <section className="mx-auto max-w-7xl px-6 py-16">
         <div className="max-w-2xl">
           <h1 className="text-5xl font-bold text-white">
@@ -45,10 +41,10 @@ export default function ContactPage() {
                   E-post
                 </p>
                 <a
-                  href="mailto:info@htproducts.se"
+                  href="mailto:ted@htproducts.se"
                   className="mt-1 inline-block text-lg text-blue-400 transition hover:text-blue-300"
                 >
-                  info@htproducts.se
+                  ted@htproducts.se
                 </a>
               </div>
 
@@ -57,10 +53,10 @@ export default function ContactPage() {
                   Telefon
                 </p>
                 <a
-                  href="tel:+46311234567"
+                  href="tel:+46739875383"
                   className="mt-1 inline-block text-lg text-blue-400 transition hover:text-blue-300"
                 >
-                  +46 31 123 45 67
+                  +46 73 987 53 83
                 </a>
               </div>
 
@@ -68,10 +64,11 @@ export default function ContactPage() {
                 <p className="text-sm font-medium uppercase tracking-wide text-slate-500">
                   Adress
                 </p>
+
                 <address className="mt-1 text-lg not-italic leading-relaxed text-white">
-                  Exempelgatan 12
+                  Tagenevägen 21B
                   <br />
-                  411 00 Göteborg
+                  425 37 Hisings Kärra
                   <br />
                   Sverige
                 </address>
@@ -80,9 +77,7 @@ export default function ContactPage() {
           </div>
 
           <div className="rounded-2xl border border-white/10 bg-white/5 p-8">
-            <h2 className="text-2xl font-semibold text-white">
-              Öppettider
-            </h2>
+            <h2 className="text-2xl font-semibold text-white">Öppettider</h2>
 
             <div className="mt-6 space-y-4 text-slate-300">
               <div className="flex justify-between border-b border-white/10 pb-4">
